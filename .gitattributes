@@ -1,0 +1,5 @@
+# Git LFS tracking for audio test vectors and binary assets
+# Uncomment the lines below if your remote supports LFS:
+# test_vectors/**/*.wav filter=lfs diff=lfs merge=lfs -text
+# test_vectors/**/*.flac filter=lfs diff=lfs merge=lfs -text
+# test_vectors/**/*.npy filter=lfs diff=lfs merge=lfs -text
