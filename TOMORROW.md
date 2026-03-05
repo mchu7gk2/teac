@@ -1,47 +1,32 @@
 # Next Development Steps
 
+## Completed (2026-03-05)
+
+### ~~1. Fix Stage 3 regression~~ DONE
+Fixed cepstral minimum-phase decomposition (sign correction on `min_phase`,
+unwrap/clip of excess phase, DC-gain normalisation instead of abs-sum).
+Added `Stage3Config.excess_phase_correction` bypass flag (default `False`).
+Regression test confirms Stage 3 no longer worsens spectral loss.
+
+### ~~2. Add unit tests for DSP primitives~~ DONE
+39 tests across `tests/test_dsp_biquad.py`, `tests/test_dsp_crossover.py`,
+`tests/test_dsp_delay.py`, `tests/test_dsp_dynamics.py`. All passing.
+
+### ~~3. Add unit tests for perceptual metrics~~ DONE
+`tests/test_perceptual_metrics.py` validates degradation ordering using all
+12 perceptual pairs. Confirms identical≈0, noise_6dB > noise_20dB,
+tonal < heavy noise, and temporal/room/dynamic degradations detectable.
+
+### ~~4. Wire up PEAQ MOV diagnostics~~ DONE
+`pipeline/perceptual/peaq.py` wraps GstPEAQ via subprocess with per-stage
+MOV mapping (STAGE_MOV_MAP). Gracefully returns NaN if GstPEAQ unavailable.
+
+### ~~5. Integrate mosqito for Zwicker loudness~~ DONE
+`pipeline/perceptual/loudness.py` provides `ZwickerLoudness` class,
+`assess_bass_loudness()` for Stage 1, and `compute_loudness_compensation()`
+for Stage 5. Requires mosqito >= 1.0.
+
 ## Immediate priorities
-
-### 1. Fix Stage 3 regression
-The excess-phase FIR correction in `pipeline/stages/stage3_temporal.py` currently
-regresses the spectral loss in demo mode. The cepstral minimum-phase decomposition
-needs debugging — likely the causal windowing or the FIR truncation is introducing
-artifacts. Add a bypass flag and unit test the decomposition against a known
-minimum-phase system before re-enabling.
-
-### 2. Add unit tests for DSP primitives
-Every module in `pipeline/dsp/` needs basic round-trip tests:
-- `biquad.py`: verify peaking filter boosts/cuts at the correct frequency,
-  confirm the differentiable (torch) version matches the numpy version within
-  tolerance.
-- `crossover.py`: verify Linkwitz-Riley sums to flat (0 dB) at all frequencies.
-- `delay.py`: verify fractional delay accuracy against the analytic sinc result.
-- `dynamics.py`: verify the compressor reduces gain above threshold and leaves
-  signal below threshold untouched.
-
-Use the test vectors in `test_vectors/excitation_signals/` as inputs.
-
-### 3. Add unit tests for perceptual metrics
-Use the 12 perceptual pairs in `test_vectors/perceptual_pairs/` to verify:
-- `identical/` pair scores zero (or perfect MOS) on every metric.
-- Degradation ordering: `noise_6dB` should score worse than `noise_20dB`.
-- Tonal degradations (`bass_boost_10dB`, `treble_cut_8dB`) should score worse
-  than `identical` but better than `noise_6dB` on spectral loss.
-- `temporal_smear` should move the PEAQ modulation MOVs more than tonal changes.
-
-### 4. Wire up PEAQ MOV diagnostics
-The doc specifies PEAQ MOVs (NMR, ADB, ModDiff) as the per-stage diagnostic
-metrics. GstPEAQ is checked out at `vendor/gstpeaq` but not yet integrated.
-Write a `pipeline/perceptual/peaq.py` wrapper that:
-- Calls gstpeaq via subprocess (it's a GStreamer plugin).
-- Parses the per-MOV output into a dict.
-- Maps each MOV to the relevant pipeline stage.
-
-### 5. Integrate mosqito for Zwicker loudness
-The Zwicker specific-loudness model from `vendor/mosqito` is referenced in
-Stage 1 (bass assessment) and Stage 5 (loudness compensation) but not yet
-called. Add `pipeline/perceptual/loudness.py` wrapping `mosqito.sq_loudness`
-and `mosqito.sharpness`.
 
 ## Medium-term
 

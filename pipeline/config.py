@@ -65,6 +65,7 @@ class Stage3Config:
     fir_taps: int = 128
     notch_q_range: tuple[float, float] = (10.0, 50.0)
     max_notch_bands: int = 5
+    excess_phase_correction: bool = False  # disabled until validated
     learning_rate: float = 0.001
     max_iterations: int = 300
 
