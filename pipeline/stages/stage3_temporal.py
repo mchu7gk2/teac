@@ -148,16 +148,19 @@ class Stage3TemporalCorrection(PipelineStage):
         # Estimate driver delay
         driver_delay_ms = self._estimate_driver_delay(impulse_response)
 
-        # Compute excess phase correction FIR
-        excess_phase_fir = self._compute_excess_phase_fir(impulse_response)
-
-        return {
+        # Compute excess phase correction FIR (if enabled)
+        params: dict[str, Any] = {
             "resonances": resonances,
             "notch_sos": eq.get_sos(),
             "driver_delay_ms": driver_delay_ms,
-            "excess_phase_fir": excess_phase_fir,
             "iterations": 0,
         }
+        if self.config.excess_phase_correction:
+            params["excess_phase_fir"] = self._compute_excess_phase_fir(
+                impulse_response
+            )
+
+        return params
 
     def _compute_excess_phase_fir(
         self,
@@ -167,43 +170,61 @@ class Stage3TemporalCorrection(PipelineStage):
 
         Decomposes the IR into minimum-phase and excess-phase components,
         then creates a correction filter for the excess phase only.
-        This avoids the pre-ringing artifacts of linear-phase correction.
+        Uses the cepstral method: the minimum-phase spectrum shares the
+        measured magnitude but has phase = -imag(hilbert(log|H|)).
         """
         n_fft = max(len(impulse_response), 2048)
+        # Ensure power-of-2 for clean cepstral windowing
+        n_fft = int(2 ** np.ceil(np.log2(n_fft)))
+
         spectrum = np.fft.rfft(impulse_response, n=n_fft)
         magnitude = np.abs(spectrum)
         phase = np.angle(spectrum)
 
-        # Minimum phase from log-magnitude via Hilbert transform
-        log_mag = np.log(magnitude + 1e-12)
-        # Compute minimum phase using cepstral method
-        cepstrum = np.fft.irfft(log_mag)
-        n = len(cepstrum)
-        # Causal window for minimum phase
-        causal_window = np.zeros(n)
+        # Minimum phase via cepstral method on the full (two-sided) log spectrum.
+        # Build a full-length log-magnitude spectrum so irfft gives a real cepstrum.
+        log_mag = np.log(np.maximum(magnitude, 1e-12))
+
+        # Reconstruct real cepstrum from the one-sided log magnitude
+        cepstrum = np.fft.irfft(log_mag, n=n_fft)
+
+        # Causal window: keep n=0 as-is, double the causal half, zero the anti-causal
+        causal_window = np.zeros(n_fft)
         causal_window[0] = 1.0
-        causal_window[1 : n // 2] = 2.0
-        if n % 2 == 0:
-            causal_window[n // 2] = 1.0
-        min_phase_spec = np.fft.rfft(cepstrum * causal_window)
-        min_phase = np.imag(min_phase_spec)
+        causal_window[1 : n_fft // 2] = 2.0
+        causal_window[n_fft // 2] = 1.0
+
+        # The minimum-phase is the imaginary part of rfft(causal_cepstrum)
+        analytic_spec = np.fft.rfft(cepstrum * causal_window, n=n_fft)
+        min_phase = -np.imag(analytic_spec)
 
         # Excess phase = total phase - minimum phase
-        excess_phase = phase - min_phase[: len(phase)]
+        excess_phase = phase - min_phase
 
-        # Create correction filter: conjugate of excess phase, same magnitude
+        # Unwrap to avoid 2*pi jumps that inflate the correction filter
+        excess_phase = np.unwrap(excess_phase)
+
+        # Only correct moderate excess phase; clip extremes to limit artefacts
+        excess_phase = np.clip(excess_phase, -np.pi, np.pi)
+
+        # Create all-pass correction filter (unit magnitude, conjugate phase)
         correction_spectrum = np.exp(-1j * excess_phase)
         correction_ir = np.fft.irfft(correction_spectrum, n=n_fft)
 
-        # Window to the configured FIR length
+        # The correction IR is an all-pass with its energy spread around index 0.
+        # Roll so the peak sits at the centre of our extraction window.
         n_taps = self.config.fir_taps
-        center = n_fft // 2
         half_taps = n_taps // 2
-        # Extract centered section
-        fir = np.roll(correction_ir, center)
-        fir = fir[center - half_taps : center + half_taps]
-        fir *= np.hanning(len(fir))
-        fir /= np.sum(np.abs(fir)) + 1e-12
+        fir = np.roll(correction_ir, half_taps)[:n_taps]
+
+        # Apply a raised-cosine window to taper the edges cleanly
+        fir *= np.hanning(n_taps)
+
+        # Normalise to unit DC gain (sum of coefficients = 1) so the
+        # filter doesn't change the overall level of the signal.
+        dc_gain = np.sum(fir)
+        if abs(dc_gain) > 1e-12:
+            fir /= dc_gain
 
         return fir
 

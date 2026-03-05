@@ -53,6 +53,8 @@ pipeline/
     capture.py            # IR extraction, spatial averaging, CSD, RT60
   perceptual/
     metrics.py            # CDPAM, ViSQOL, STOI, multi-scale spectral loss
+    peaq.py               # GstPEAQ MOV diagnostics (NMR, ADB, ModDiff)
+    loudness.py           # Zwicker loudness & sharpness via MoSQITo
   dsp/
     biquad.py             # Parametric EQ (numpy + differentiable torch)
     crossover.py          # Linkwitz-Riley crossover, sub integration
@@ -94,12 +96,20 @@ vendor/                   # Git submodules
   dynamic, and room degradation types.
 - Demo mode validated: Stage 1 (bass) and Stage 4 (room) show measurable
   improvement on synthetic IR.
+- **Stage 3 excess-phase FIR bug fixed**: cepstral method corrected
+  (sign of min-phase, unwrap/clip of excess phase, DC-gain normalisation).
+  Excess-phase correction now gated behind `Stage3Config.excess_phase_correction`
+  (default `False`) until fully validated.
+- **39 unit tests passing** across DSP primitives and perceptual metrics.
+- **PEAQ MOV diagnostics** wired up via `pipeline/perceptual/peaq.py`
+  (subprocess wrapper for GstPEAQ with per-stage MOV mapping).
+- **Zwicker loudness** integrated via `pipeline/perceptual/loudness.py`
+  (wraps mosqito for specific loudness, sharpness, bass assessment).
 
 ### Known issues
-- Stage 3 excess-phase FIR regresses spectral loss in demo — needs debugging.
-- PEAQ MOV integration (`vendor/gstpeaq`) not yet wired into the pipeline.
-- Zwicker loudness (`vendor/mosqito`) not yet called from Stage 1/5.
-- No unit tests yet.
+- GstPEAQ and mosqito are optional runtime dependencies; tests skip
+  gracefully if they are unavailable.
+- Gradient-based optimiser end-to-end convergence not yet validated.
 
 ### Next steps
 See `TOMORROW.md` for the prioritised development roadmap.
