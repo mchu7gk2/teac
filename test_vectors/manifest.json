@@ -1,0 +1,313 @@
+{
+  "sample_rate_48k": 48000,
+  "sample_rate_22k": 22050,
+  "files": [
+    {
+      "path": "impulse_responses/anechoic.wav",
+      "type": "impulse_response",
+      "name": "anechoic",
+      "description": "Dirac delta \u2014 identity system",
+      "sample_rate": 48000,
+      "duration_s": 0.1,
+      "peak_db": 0.0
+    },
+    {
+      "path": "impulse_responses/small_room.wav",
+      "type": "impulse_response",
+      "name": "small_room",
+      "description": "Small domestic room, RT60\u22480.35s, modes at 57/113/170 Hz",
+      "sample_rate": 48000,
+      "duration_s": 0.6,
+      "peak_db": 0.0
+    },
+    {
+      "path": "impulse_responses/large_room.wav",
+      "type": "impulse_response",
+      "name": "large_room",
+      "description": "Large room, RT60\u22480.55s, modes at 35/70/105/140 Hz",
+      "sample_rate": 48000,
+      "duration_s": 1.0,
+      "peak_db": 0.0
+    },
+    {
+      "path": "impulse_responses/problematic.wav",
+      "type": "impulse_response",
+      "name": "problematic",
+      "description": "Worst-case: flutter echo, heavy modes, resonance at 3.2 kHz",
+      "sample_rate": 48000,
+      "duration_s": 1.0,
+      "peak_db": 0.0
+    },
+    {
+      "path": "excitation_signals/log_sweep_20_20k.wav",
+      "type": "excitation_signal",
+      "name": "log_sweep_20_20k",
+      "description": "Log sweep 20-20kHz, 5s. Standard measurement signal.",
+      "sample_rate": 48000,
+      "duration_s": 5.0
+    },
+    {
+      "path": "excitation_signals/pink_noise.wav",
+      "type": "excitation_signal",
+      "name": "pink_noise",
+      "description": "Pink noise, 5s, seed=42. Broadband test signal.",
+      "sample_rate": 48000,
+      "duration_s": 5.0
+    },
+    {
+      "path": "excitation_signals/impulse.wav",
+      "type": "excitation_signal",
+      "name": "impulse",
+      "description": "Single-sample impulse. System identification.",
+      "sample_rate": 48000,
+      "duration_s": 1.0
+    },
+    {
+      "path": "excitation_signals/multitone_octaves.wav",
+      "type": "excitation_signal",
+      "name": "multitone_octaves",
+      "description": "Simultaneous sinusoids at ISO octave centres. EQ verification.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "excitation_signals/speech_like.wav",
+      "type": "excitation_signal",
+      "name": "speech_like",
+      "description": "Synthetic speech envelope with formant shaping. STOI evaluation.",
+      "sample_rate": 48000,
+      "duration_s": 4.0
+    },
+    {
+      "path": "excitation_signals/pink_noise_22k.wav",
+      "type": "excitation_signal",
+      "name": "pink_noise_22k",
+      "description": "Pink noise at 22050 Hz (CDPAM native rate).",
+      "sample_rate": 22050,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/identical/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "identical",
+      "description": "Identical signals. All metrics should report zero/perfect.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/identical/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "identical",
+      "description": "Identical signals. All metrics should report zero/perfect.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/noise_20dB/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "noise_20dB",
+      "description": "White noise at -20 dB SNR. Mild degradation.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/noise_20dB/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "noise_20dB",
+      "description": "White noise at -20 dB SNR. Mild degradation.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/noise_6dB/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "noise_6dB",
+      "description": "White noise at -6 dB SNR. Severe degradation.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/noise_6dB/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "noise_6dB",
+      "description": "White noise at -6 dB SNR. Severe degradation.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/bass_boost_10dB/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "bass_boost_10dB",
+      "description": "+10 dB low shelf at 200 Hz. Tonal imbalance \u2014 boomy.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/bass_boost_10dB/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "bass_boost_10dB",
+      "description": "+10 dB low shelf at 200 Hz. Tonal imbalance \u2014 boomy.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/treble_cut_8dB/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "treble_cut_8dB",
+      "description": "-8 dB high shelf at 4 kHz. Dull/muffled.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/treble_cut_8dB/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "treble_cut_8dB",
+      "description": "-8 dB high shelf at 4 kHz. Dull/muffled.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/resonance_3kHz/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "resonance_3kHz",
+      "description": "+12 dB Q=20 peak at 3 kHz. Audible ringing on transients.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/resonance_3kHz/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "resonance_3kHz",
+      "description": "+12 dB Q=20 peak at 3 kHz. Audible ringing on transients.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/comb_5ms/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "comb_5ms",
+      "description": "Comb filter from 5 ms reflection at -4.4 dB. Colouration.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/comb_5ms/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "comb_5ms",
+      "description": "Comb filter from 5 ms reflection at -4.4 dB. Colouration.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/temporal_smear/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "temporal_smear",
+      "description": "Gaussian temporal smearing (\u03c3=15 samples). Loss of transients.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/temporal_smear/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "temporal_smear",
+      "description": "Gaussian temporal smearing (\u03c3=15 samples). Loss of transients.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/clipped_50pct/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "clipped_50pct",
+      "description": "Hard clipping at 50% peak. Harmonic distortion.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/clipped_50pct/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "clipped_50pct",
+      "description": "Hard clipping at 50% peak. Harmonic distortion.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/room_small/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "room_small",
+      "description": "Convolution with small-room IR. Combined tonal+temporal+spatial.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/room_small/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "room_small",
+      "description": "Convolution with small-room IR. Combined tonal+temporal+spatial.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/speech_smeared/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "speech_smeared",
+      "description": "Speech-like signal with temporal smearing. STOI should detect.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/speech_smeared/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "speech_smeared",
+      "description": "Speech-like signal with temporal smearing. STOI should detect.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/speech_room/reference.wav",
+      "type": "perceptual_pair_reference",
+      "pair_name": "speech_room",
+      "description": "Speech-like in small room. Tests intelligibility degradation.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "perceptual_pairs/speech_room/degraded.wav",
+      "type": "perceptual_pair_degraded",
+      "pair_name": "speech_room",
+      "description": "Speech-like in small room. Tests intelligibility degradation.",
+      "sample_rate": 48000,
+      "duration_s": 3.0
+    },
+    {
+      "path": "target_curves/frequencies.npy",
+      "type": "target_curve_frequencies",
+      "description": "Frequency axis for all target curves.",
+      "n_fft": 8192,
+      "sample_rate": 48000
+    },
+    {
+      "path": "target_curves/harman.npy",
+      "type": "target_curve",
+      "name": "harman",
+      "description": "harman target curve (dB relative to flat)."
+    },
+    {
+      "path": "target_curves/bk_house.npy",
+      "type": "target_curve",
+      "name": "bk_house",
+      "description": "bk_house target curve (dB relative to flat)."
+    },
+    {
+      "path": "target_curves/bass_tilt_3dB.npy",
+      "type": "target_curve",
+      "name": "bass_tilt_3dB",
+      "description": "bass_tilt_3dB target curve (dB relative to flat)."
+    },
+    {
+      "path": "target_curves/bass_tilt_6dB.npy",
+      "type": "target_curve",
+      "name": "bass_tilt_6dB",
+      "description": "bass_tilt_6dB target curve (dB relative to flat)."
+    }
+  ]
+}
