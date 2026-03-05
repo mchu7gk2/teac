@@ -1,0 +1,18 @@
+[submodule "vendor/visqol"]
+	path = vendor/visqol
+	url = https://github.com/google/visqol.git
+[submodule "vendor/PerceptualAudio"]
+	path = vendor/PerceptualAudio
+	url = https://github.com/pranaymanocha/PerceptualAudio.git
+[submodule "vendor/gstpeaq"]
+	path = vendor/gstpeaq
+	url = https://github.com/HSU-ANT/gstpeaq.git
+[submodule "vendor/torchcomp"]
+	path = vendor/torchcomp
+	url = https://github.com/yoyololicon/torchcomp.git
+[submodule "vendor/mosqito"]
+	path = vendor/mosqito
+	url = https://github.com/Eomys/MoSQITo.git
+[submodule "vendor/ddsp"]
+	path = vendor/ddsp
+	url = https://github.com/magenta/ddsp.git
